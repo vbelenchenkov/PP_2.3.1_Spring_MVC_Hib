@@ -27,7 +27,12 @@
             <td>${user.age}</td>
             <td>
                 <a href="<c:url value='/users/edit?id=${user.id}' />">Edit</a>
-                <a href="<c:url value='/users/delete?id=${user.id}' />">Delete</a>
+
+                <a href="#" onclick="document.getElementById('deleteForm-${user.id}').submit(); return false;">Delete</a>
+
+                <form id="deleteForm-${user.id}" action="<c:url value='/users/delete' />" method="POST" style="display: none;">
+                    <input type="hidden" name="id" value="${user.id}" />
+                </form>
             </td>
         </tr>
     </c:forEach>

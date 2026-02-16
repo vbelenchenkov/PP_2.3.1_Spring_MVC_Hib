@@ -11,8 +11,11 @@ import ru.predproject.homework.service.UserService;
 @RequestMapping("/users")
 public class UserController {
 
-    @Autowired
-    private UserService userService;
+    private final UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
 
     @GetMapping
     public String listUsers(Model model) {
@@ -35,14 +38,17 @@ public class UserController {
 
     @PostMapping("/save")
     public String saveUser(@ModelAttribute("user") User user) {
-        if(user.getId() == null) {
-            userService.addUser(user);
-        } else {
-            userService.updateUser(user);
-        }
+        userService.addUser(user);
         return "redirect:/users";
     }
-    @GetMapping("/delete")
+
+    @PostMapping("/update")
+    public String updateUser(@ModelAttribute("user") User user){
+        userService.updateUser(user);
+        return "redirect:/users";
+    }
+
+    @PostMapping("/delete")
     public String deleteUser(@RequestParam("id") Integer id) {
         userService.deleteUser(id);
         return "redirect:/users";

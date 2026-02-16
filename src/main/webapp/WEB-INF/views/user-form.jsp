@@ -8,24 +8,44 @@
 <body>
 <h2>${user.id == null ? 'Add New User' : 'Edit User'}</h2>
 
-<form action="<c:url value='/users/save' />" method="post">
+<c:choose>
+    <c:when test="${user.id == null}">
+        <form action="<c:url value='/users/save' />" method="post">
 
-    <c:if test="${user.id != null}">
-        <input type="hidden" name="id" value="${user.id}" />
-    </c:if>
+            <label for="name">Name:</label><br/>
+            <input type="text" id="name" name="name" value="${user.name}" required/><br/>
 
-    <label for="name">Name:</label><br/>
-    <input type="text" id="name" name="name" value="${user.name}" required/><br/>
+            <label for="email">Email:</label><br/>
+            <input type="email" id="email" name="email" value="${user.email}" /><br/>
 
-    <label for="email">Email:</label><br/>
-    <input type="email" id="email" name="email" value="${user.email}" /><br/>
+            <label for="age">Age:</label><br/>
+            <input type="number" id="age" name="age" value="${user.age}" /><br/>
 
-    <label for="age">Age:</label><br/>
-    <input type="number" id="age" name="age" value="${user.age}" /><br/>
+            <br/>
+            <input type="submit" value="Add User" />
+        </form>
+    </c:when>
 
-    <br/>
-    <input type="submit" value="${user.id == null ? 'Add User' : 'Update User'}" />
-</form>
+    <c:otherwise>
+
+        <form action="<c:url value='/users/update' />" method="post">
+
+            <input type="hidden" name="id" value="${user.id}" />
+
+            <label for="name">Name:</label><br/>
+            <input type="text" id="name" name="name" value="${user.name}" required/><br/>
+
+            <label for="email">Email:</label><br/>
+            <input type="email" id="email" name="email" value="${user.email}" /><br/>
+
+            <label for="age">Age:</label><br/>
+            <input type="number" id="age" name="age" value="${user.age}" /><br/>
+
+            <br/>
+            <input type="submit" value="Update User" />
+        </form>
+    </c:otherwise>
+</c:choose>
 
 <br/>
 <a href="<c:url value='/users' />">Back to User List</a>
